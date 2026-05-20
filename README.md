@@ -4,6 +4,8 @@
 
 # Random String Generator - Chromium Extension
 
+[![Download Latest](https://img.shields.io/github/v/release/the-long-ride/chromium-random-string-generator?label=Download%20Latest&logo=github&color=blue)](https://github.com/the-long-ride/chromium-random-string-generator/releases/latest)
+
 A powerful Chromium extension for quickly generating random strings and regex-based patterns. Perfect for testing, development, and filling forms with realistic data.
 
 ## 📁 Project Structure
@@ -41,7 +43,8 @@ random-string-generator/
 ## Installation
 
 1. **Download the Extension**
-   - Clone or download this repository
+   - 📦 **[Download the latest ZIP](https://github.com/the-long-ride/chromium-random-string-generator/releases/latest)** from the GitHub Releases page
+   - Or clone this repository
 
 2. **Load in Chrome**
    - Open `chrome://extensions/`
