@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Random String Generator</title>
+  <link rel="stylesheet" href="../css/settings.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <button id="userManualBtn" class="user-manual-btn" title="Open User Manual">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            style="width: 20px; height: 20px;">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+          </svg>
+          User Manual
+        </button>
+        <div>
+          <h1>Overall Settings</h1>
+          <p class="subtitle">All settings for this extension will be adjusted in here</p>
+        </div>
+        <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+          <img src="../../assets/svgs/moon-icon.svg" alt="Dark mode" class="theme-icon moon-icon">
+          <img src="../../assets/svgs/sun-icon.svg" alt="Light mode" class="theme-icon sun-icon">
+        </button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- Top Row: Settings -->
+      <div class="settings-row">
+        <div class="settings-panel">
+          <div class="settings-section">
+            <h2 class="section-title">Live Popup Settings</h2>
+
+            <div class="setting-item" id="livePopupSetting">
+              <div class="setting-info">
+                <label class="setting-label">Enable live pop-up</label>
+                <p class="setting-description">Show popup when clicking on any
+                  <strong>Input</strong> or <strong>Textarea</strong>
+                </p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="enableLivePopup">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item" id="locatorSetting">
+              <div class="setting-info">
+                <label class="setting-label">Show locator retriever in popup</label>
+                <p class="setting-description">Display element locators (test ID & selector) for easy copying</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="showLocatorRetriever">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item" id="regexSetting">
+              <div class="setting-info">
+                <label class="setting-label">Show regex patterns in popup</label>
+                <p class="setting-description">Display regex pattern buttons for generating strings from patterns</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="showRegexPatterns">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-section">
+            <h2 class="section-title">Random String Settings</h2>
+
+            <div class="setting-item" id="autoFillSetting">
+              <div class="setting-info">
+                <label class="setting-label">Auto-fill input with random string when click on to field</label>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="autoFillRandomString">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <label class="setting-label" for="defaultCharCount">Default length</label>
+                <p class="setting-description">How many chars will be generated (for random string only) </p>
+              </div>
+              <input type="number" id="defaultCharCount" class="number-input" min="1" max="99999" value="50">
+            </div>
+
+            <div class="setting-item" id="template-selection">
+              <div class="setting-info">
+                <label class="setting-label" for="defaultStringTemplate">Default character set to be used for
+                  generation</label>
+              </div>
+              <select id="defaultStringTemplate" class="select-input">
+                <option value="alphabet">Alphabet</option>
+                <option value="numeric">Numeric</option>
+                <option value="alphanumeric">Alphabet & Numeric</option>
+                <option value="alphanumeric-special">Alphabet, Numeric & Symbols</option>
+                <option value="alphanumeric-special-control">Alphabet, Numeric, Symbols & Control Characters</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Patterns and Config -->
+      <div class="configuration-row">
+        <div class="patterns-panel">
+          <div class="patterns-section">
+            <div class="section-header">
+              <div>
+                <h2>Regex Patterns</h2>
+                <p class="setting-description">Tips: AI Copilot will give you regex by sample values </p>
+              </div>
+              <button id="addPatternBtn" class="btn-add">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.875 122.648"
+                  style="width: 14px; height: 14px; fill: currentColor;">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M108.993,47.079c7.683-0.059,13.898,6.12,13.882,13.805 c-0.018,7.683-6.26,13.959-13.942,14.019L75.24,75.138l-0.235,33.73c-0.063,7.619-6.338,13.789-14.014,13.78 c-7.678-0.01-13.848-6.197-13.785-13.818l0.233-33.497l-33.558,0.235C6.2,75.628-0.016,69.448,0,61.764 c0.018-7.683,6.261-13.959,13.943-14.018l33.692-0.236l0.236-33.73C47.935,6.161,54.209-0.009,61.885,0 c7.678,0.009,13.848,6.197,13.784,13.818l-0.233,33.497L108.993,47.079L108.993,47.079z" />
+                </svg>
+                Add Pattern
+              </button>
+            </div>
+            <div class="patterns-grid-container">
+              <div class="patterns-grid-header">
+                <div class="patterns-header-cell">Name</div>
+                <div class="patterns-header-cell">Regex Pattern</div>
+                <div class="patterns-header-cell"></div>
+              </div>
+              <div class="patterns-grid" id="patternsGrid">
+                <!-- Patterns will be dynamically added here -->
+              </div>
+            </div>
+            <div class="record-count" id="patternRecordCount">0 record(s)</div>
+          </div>
+        </div>
+
+        <div class="config-panel">
+          <div class="config-section">
+            <div class="section-header">
+              <div>
+                <h2>Length Configuration</h2>
+                <p class="setting-description">Define length for elements by data-test-id or CSS selector. Priority:
+                  Length Config → maxLength attribute → Default setting</p>
+              </div>
+              <button id="addConfigBtn" class="btn-add">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.875 122.648"
+                  style="width: 14px; height: 14px; fill: currentColor;">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M108.993,47.079c7.683-0.059,13.898,6.12,13.882,13.805 c-0.018,7.683-6.26,13.959-13.942,14.019L75.24,75.138l-0.235,33.73c-0.063,7.619-6.338,13.789-14.014,13.78 c-7.678-0.01-13.848-6.197-13.785-13.818l0.233-33.497l-33.558,0.235C6.2,75.628-0.016,69.448,0,61.764 c0.018-7.683,6.261-13.959,13.943-14.018l33.692-0.236l0.236-33.73C47.935,6.161,54.209-0.009,61.885,0 c7.678,0.009,13.848,6.197,13.784,13.818l-0.233,33.497L108.993,47.079L108.993,47.079z" />
+                </svg>
+                Add Configuration
+              </button>
+            </div>
+
+            <div class="config-grid-container">
+              <div class="config-grid" id="configGrid">
+                <div class="grid-header">
+                  <div class="grid-cell header-cell">Name</div>
+                  <div class="grid-cell header-cell">Description</div>
+                  <div class="grid-cell header-cell" title="Data test ID/ Selector">Locator</div>
+                  <div class="grid-cell header-cell">Length</div>
+                  <div class="grid-cell header-cell"></div>
+                </div>
+                <!-- Configuration rows will be dynamically added here -->
+                <div class="empty-state" id="emptyState">
+                  <p>No configurations yet. Click "+ Add Configuration" to get started.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="record-count" id="configRecordCount">0 record(s)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span id="toastMessage"></span>
+    </div>
+
+    <footer id="footer">
+      <div class="footer-content">
+        <p class="footer-author">Version: <strong><span data-manifest-version></span></strong> | Author: <strong>The Long Ride</strong></p>
+        <div class="footer-right">
+          <div class="import-export-actions" id="importExportActions">
+            <button id="importBtn" class="btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 437.242"
+                style="width: 16px; height: 16px; fill: currentColor;">
+                <path fill-rule="nonzero"
+                  d="M.723 313.756c-2.482-10.26 1.698-18.299 8.38-23.044a23.417 23.417 0 018.018-3.632c2.877-.7 5.88-.865 8.764-.452 8.127 1.166 15.534 6.417 18.013 16.677a632.525 632.525 0 014.317 19.091c1.566 7.418 2.52 12.234 3.418 16.772 4.445 22.443 7.732 36.512 16.021 43.526 8.775 7.423 25.366 9.985 57.167 9.985h268.042c29.359 0 44.674-2.807 52.736-10.093 7.768-7.023 10.805-20.735 14.735-41.777l.007-.043a1038.93 1038.93 0 013.426-17.758c1.298-6.427 2.722-13.029 4.34-19.703 2.484-10.256 9.886-15.503 18.008-16.677 2.861-.41 5.846-.242 8.722.449 2.905.699 5.679 1.935 8.068 3.633 6.672 4.741 10.843 12.762 8.38 22.997l-.011.044a494.136 494.136 0 00-3.958 17.974c-1.011 5.023-2.169 11.215-3.281 17.178l-.008.043c-5.792 31.052-10.544 52.357-26.462 67.319-15.681 14.741-40.245 20.977-84.699 20.977H124.823c-46.477 0-72.016-5.596-88.445-20.144-16.834-14.909-21.937-36.555-28.444-69.403-1.316-6.654-2.582-13.005-3.444-17.126-1.213-5.781-2.461-11.434-3.767-16.813zm165.549-143.439l65.092 68.466.204-160.91h47.595l-.204 160.791 66.774-70.174 34.53 32.848-125.184 131.556-123.336-129.729 34.529-32.848zm65.325-115.413l.028-22.041h47.594l-.028 22.041h-47.594zm.046-36.254L231.666 0h47.595l-.024 18.65h-47.594z" />
+              </svg>
+              Import Settings
+            </button>
+            <button id="exportBtn" class="btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 444.019"
+                style="width: 16px; height: 16px; fill: currentColor;">
+                <path fill-rule="nonzero"
+                  d="M.723 320.533c-2.482-10.26 1.698-18.299 8.38-23.044a23.417 23.417 0 018.018-3.632c2.877-.699 5.88-.864 8.764-.452 8.127 1.166 15.534 6.417 18.013 16.677a631.854 631.854 0 014.317 19.092 1205.66 1205.66 0 013.418 16.772c4.445 22.442 7.732 36.511 16.021 43.526 8.775 7.422 25.366 9.984 57.167 9.984h268.042c29.359 0 44.674-2.807 52.736-10.093 7.768-7.022 10.805-20.735 14.735-41.777l.007-.043c.916-4.946 1.889-10.139 3.426-17.758 1.298-6.427 2.722-13.029 4.34-19.703 2.484-10.255 9.886-15.503 18.008-16.677 2.861-.41 5.846-.242 8.722.449 2.905.699 5.679 1.935 8.068 3.633 6.672 4.742 10.843 12.763 8.38 22.997l-.011.044a493.707 493.707 0 00-3.958 17.975c-1.011 5.023-2.169 11.215-3.281 17.177l-.008.044c-5.792 31.052-10.544 52.357-26.462 67.318-15.681 14.742-40.245 20.977-84.699 20.977H124.823c-46.477 0-72.016-5.596-88.445-20.144-16.834-14.909-21.937-36.555-28.444-69.403-1.316-6.653-2.582-13.005-3.444-17.125-1.213-5.782-2.461-11.434-3.767-16.814zm131.02-190.804L255.079 0l125.184 131.556-34.53 32.848-66.774-70.174.201 158.278h-47.594l-.202-158.397-65.092 68.466-34.529-32.848zM279.191 276.45l.028 22.977h-47.594l-.028-22.977h47.594zm.046 37.794l.024 18.65h-47.595l-.023-18.65h47.594z" />
+              </svg>
+              Export Settings
+            </button>
+          </div>
+          <div class="footer-actions" id="footerActions">
+            <button id="cancelAllBtn" class="btn-cancel">Cancel</button>
+            <button id="saveAllBtn" class="btn-add">Save</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Import Dialog -->
+  <div id="importDialog" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Import Settings</h2>
+        <button class="modal-close" id="closeImportDialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-error" id="importError"></div>
+        <div class="form-group">
+          <label for="importType">Import for:</label>
+          <select id="importType" class="form-select">
+            <option value="all">All Settings</option>
+            <option value="patterns">Regex Patterns</option>
+            <option value="config">Length Configuration</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Choose File or Paste JSON:</label>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+            <p>Drag & drop a JSON file here or <button type="button" class="btn-link" id="browseFileBtn">browse</button>
+            </p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="jsonInput">Or paste JSON here:</label>
+          <textarea id="jsonInput" class="form-textarea" rows="8" placeholder='{"key": "value", ...}'></textarea>
+        </div>
+
+        <div class="import-note">
+          <strong>Note:</strong><br>
+          For regex patterns, import function will detect duplicates by <strong>name</strong>.<br>
+          For Length configuration, import function will detect duplicates by <strong>locator</strong>.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="importOverwriteBtn" class="btn-primary">Import - Overwrite Duplicate</button>
+        <button id="importNewOnlyBtn" class="btn-secondary">Import - Only for New</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Dialog -->
+  <div id="exportDialog" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Export Settings</h2>
+        <button class="modal-close" id="closeExportDialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dialog-error" id="exportError"></div>
+        <div class="form-group">
+          <label for="exportType">Export data of:</label>
+          <select id="exportType" class="form-select">
+            <option value="all">All Settings</option>
+            <option value="patterns">Regex Patterns</option>
+            <option value="config">Length Configuration</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Export data to:</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="exportTarget" value="file" checked>
+              <span>Downloaded JSON File</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="exportTarget" value="clipboard">
+              <span>My Clipboard</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="exportBtn2" class="btn-primary">Export</button>
+        <button id="cancelExportBtn" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/utils/toggle-helpers.js"></script>
+  <script src="../js/settings.js"></script>
+  <script src="../js/version-inject.js"></script>
+</body>
+
+</html>

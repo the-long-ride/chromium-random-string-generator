@@ -1,0 +1,67 @@
+/**
+ * Shared disabled state styles for settings items
+ * Used across popup and settings pages
+ */
+
+/* Disabled setting containers */
+#autoFillSetting.disabled,
+#locatorSetting.disabled,
+#regexSetting.disabled {
+  background-color: var(--disabled-bg-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  margin: 0 calc(-1 * var(--spacing-md));
+  opacity: 0.6;
+}
+
+[data-theme="light"] #autoFillSetting.disabled,
+[data-theme="light"] #locatorSetting.disabled,
+[data-theme="light"] #regexSetting.disabled {
+  --disabled-bg-color: #f5f5f5;
+}
+
+[data-theme="dark"] #autoFillSetting.disabled,
+[data-theme="dark"] #locatorSetting.disabled,
+[data-theme="dark"] #regexSetting.disabled {
+  --disabled-bg-color: #2a2a2a;
+}
+
+/* Disabled text */
+#autoFillSetting.disabled .setting-label,
+#autoFillSetting.disabled .setting-description,
+#locatorSetting.disabled .setting-label,
+#locatorSetting.disabled .setting-description,
+#regexSetting.disabled .setting-label,
+#regexSetting.disabled .setting-description {
+  color: var(--text-disabled);
+}
+
+/* Disabled checkboxes */
+#autoFillSetting.disabled input[type="checkbox"],
+#locatorSetting.disabled input[type="checkbox"],
+#regexSetting.disabled input[type="checkbox"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Disabled toggle slider - gradient background */
+#autoFillSetting.disabled .toggle-slider,
+#locatorSetting.disabled .toggle-slider,
+#regexSetting.disabled .toggle-slider {
+  /* background: linear-gradient(135deg, #f3f3f3 0%, #c9c9c9 100%); */
+  cursor: not-allowed;
+}
+
+/* Disabled toggle slider when checked */
+#autoFillSetting.disabled input:checked + .toggle-slider,
+#locatorSetting.disabled input:checked + .toggle-slider,
+#regexSetting.disabled input:checked + .toggle-slider {
+  background: linear-gradient(135deg, #c1c4c9 0%, #6b7280 100%);
+}
+
+/* Disabled toggle slider handle */
+#autoFillSetting.disabled .toggle-slider:before,
+#locatorSetting.disabled .toggle-slider:before,
+#regexSetting.disabled .toggle-slider:before {
+  opacity: 0.7;
+}

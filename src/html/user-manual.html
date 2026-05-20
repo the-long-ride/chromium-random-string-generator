@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Manual - Random String Generator</title>
+  <link rel="stylesheet" href="../css/user-manual.css">
+  <link rel="stylesheet" href="../css/theme-toggle.css">
+</head>
+<body>
+  <div class="manual-container">
+    <!-- Header -->
+    <header class="manual-header">
+      <div class="header-content">
+        <img src="../../assets/icons/icon128.png" alt="Extension Icon" class="header-icon">
+        <div class="header-text">
+          <h1>Random String Generator</h1>
+          <p class="version">Version <span data-manifest-version></span> - User Manual</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+        <img src="../../assets/svgs/sun-icon.svg" alt="Light mode" class="theme-icon sun-icon">
+        <img src="../../assets/svgs/moon-icon.svg" alt="Dark mode" class="theme-icon moon-icon">
+      </button>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="manual-nav">
+      <div class="nav-content">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#website-popup" class="nav-link">Website Popup</a>
+        <a href="#extension-popup" class="nav-link">Extension Popup</a>
+        <a href="#settings-page" class="nav-link">Settings Page</a>
+        <a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="manual-content">
+      
+      <!-- Overview Section -->
+      <section id="overview" class="manual-section">
+        <h2>📖 Overview</h2>
+        <div class="section-content">
+          <p>Random String Generator is a powerful Chrome extension designed to streamline your testing and development workflow by generating random strings, regex patterns, and realistic test data directly in your browser.</p>
+          
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🎯</div>
+              <h3>Smart Generation</h3>
+              <p>Generate random strings with customizable lengths and character sets</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🔍</div>
+              <h3>Regex Patterns</h3>
+              <p>Create realistic data using regex patterns (emails, phones, etc.)</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📏</div>
+              <h3>Length Config</h3>
+              <p>Set specific lengths for different input fields</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🌓</div>
+              <h3>Dark Mode</h3>
+              <p>Eye-friendly dark theme for all interfaces</p>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <strong>💡 Quick Start:</strong>
+            <ol>
+              <li>Click the extension icon in your toolbar</li>
+              <li>Enable "Enable Live pop-up" toggle</li>
+              <li>Click any input field on a webpage</li>
+              <li>Use the popup to generate and fill random strings</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Website Popup Section -->
+      <section id="website-popup" class="manual-section">
+        <h2>🌐 Website Popup</h2>
+        <div class="section-content">
+          <p class="section-intro">The website popup appears when you click on input fields while browsing. It provides quick access to string generation without leaving the page.</p>
+
+          <!-- How to Access -->
+          <div class="subsection">
+            <h3>How to Access</h3>
+            <div class="step-list">
+              <div class="step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                  <strong>Enable Live Popup</strong>
+                  <p>Click the extension icon → Toggle "Enable Live pop-up" ON</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                  <strong>Click Input Field</strong>
+                  <p>Click any text input or textarea on any website</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                  <strong>Popup Appears</strong>
+                  <p>The popup will appear near the input field automatically</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features -->
+          <div class="subsection">
+            <h3>Features</h3>
+            
+            <div class="feature-detail">
+              <h4>🎲 Random String Generation</h4>
+              <ul>
+                <li><strong>Character Sets:</strong> Choose from Numeric, Alphabet, Alphanumeric, with Symbols, or with Control characters</li>
+                <li><strong>Length Control:</strong> Adjust length from 1 to 99,999 characters</li>
+                <li><strong>Smart Length:</strong> Automatically detects field's maxlength or uses configured length</li>
+                <li><strong>Fill Button:</strong> Click [Enter] to generate and fill the input field</li>
+              </ul>
+            </div>
+
+            <div class="feature-detail">
+              <h4>🔤 Regex Pattern Generation</h4>
+              <ul>
+                <li><strong>Pattern Buttons:</strong> One-click buttons for each saved regex pattern</li>
+                <li><strong>Realistic Data:</strong> Generate emails, phone numbers, ZIP codes, etc.</li>
+                <li><strong>Auto-Fill:</strong> Generated string is immediately inserted into the field</li>
+                <li><strong>Toggle Visibility:</strong> Show/hide pattern buttons via settings</li>
+              </ul>
+            </div>
+
+            <div class="feature-detail">
+              <h4>🔍 Locator Retriever</h4>
+              <ul>
+                <li><strong>Data Test ID:</strong> Shows the field's data-testid or data-test-id attribute</li>
+                <li><strong>CSS Selector:</strong> Displays a unique CSS selector for the field</li>
+                <li><strong>Parent Hierarchy:</strong> Traverses up to 7 levels to build robust selectors</li>
+                <li><strong>Copy to Clipboard:</strong> Click the copy button to copy locators</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="tips-box">
+            <h4>💡 Tips</h4>
+            <ul>
+              <li><strong>Auto-Fill Mode:</strong> Enable "Auto-fill input with random string" to automatically fill fields when clicking</li>
+              <li><strong>Keyboard Shortcut:</strong> Press Enter or click [Enter] button to fill</li>
+              <li><strong>Close Popup:</strong> Click the X button, press Escape, or click outside the popup</li>
+              <li><strong>Reposition:</strong> The popup automatically positions itself to avoid screen edges</li>
+            </ul>
+          </div>
+
+          <!-- Troubleshooting -->
+          <div class="troubleshoot-box">
+            <h4>🔧 Troubleshooting</h4>
+            
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Problem:</strong> Popup doesn't appear when clicking input fields
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Check if "Enable Live pop-up" is turned ON in extension settings</li>
+                  <li>Refresh the webpage (some sites need reload after enabling)</li>
+                  <li>Check if content scripts are allowed for the site (chrome://extensions/)</li>
+                  <li>Some protected sites (chrome://, https://chrome.google.com) block extensions</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Regex patterns don't appear in popup
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Verify "Show regex patterns in popup" is enabled in extension settings</li>
+                  <li>Check if you have any regex patterns saved (go to Settings Page)</li>
+                  <li>Refresh the page after changing pattern visibility settings</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Generated string is too short or too long
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Check the input field's maxlength attribute (popup respects this)</li>
+                  <li>Set up Length Configuration for specific fields in Settings Page</li>
+                  <li>Adjust default character count in Extension Popup settings</li>
+                  <li>Priority: Length Config → maxlength attribute → Default setting</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Locator section doesn't show
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Enable "Locator Retriever" toggle in Extension Popup or Settings Page</li>
+                  <li>Some fields may not have data-testid attributes (only selector will show)</li>
+                  <li>Refresh the page after enabling the feature</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extension Popup Section -->
+      <section id="extension-popup" class="manual-section">
+        <h2>🔧 Extension Popup</h2>
+        <div class="section-content">
+          <p class="section-intro">The extension popup is accessed by clicking the extension icon in your browser toolbar. It provides quick settings and pattern management.</p>
+
+          <!-- How to Access -->
+          <div class="subsection">
+            <h3>How to Access</h3>
+            <p>Click the <strong>Random String Generator</strong> icon in your Chrome toolbar (usually in the top-right corner of your browser).</p>
+          </div>
+
+          <!-- Features -->
+          <div class="subsection">
+            <h3>Features</h3>
+
+            <div class="feature-detail">
+              <h4>⚙️ Quick Settings</h4>
+              
+              <div class="setting-item">
+                <strong>Enable Live pop-up</strong>
+                <p>When enabled, clicking any input field will show the generation popup. Turn off to disable auto-popup behavior.</p>
+                <p class="setting-default">Default: ON</p>
+              </div>
+
+              <div class="setting-item">
+                <strong>Auto-fill input with random string when click on to field</strong>
+                <p>Automatically generates and fills the field with a random string when you click it. Saves time during repetitive testing.</p>
+                <p class="setting-default">Default: OFF</p>
+              </div>
+
+              <div class="setting-item">
+                <strong>Locator Retriever</strong>
+                <p>Shows the data-testid attribute and CSS selector in the website popup. Useful for test automation.</p>
+                <p class="setting-default">Default: OFF</p>
+              </div>
+
+              <div class="setting-item">
+                <strong>Show regex patterns in popup</strong>
+                <p>Displays regex pattern buttons in the website popup. Turn off to keep popup minimal.</p>
+                <p class="setting-default">Default: ON</p>
+              </div>
+
+              <div class="setting-item">
+                <strong>Default Character Count</strong>
+                <p>Default length for generated strings (1-99,999). Used when no other length is specified.</p>
+                <p class="setting-default">Default: 50</p>
+              </div>
+
+              <div class="setting-item">
+                <strong>Default String Template</strong>
+                <p>Choose the default character set for random string generation.</p>
+                <p class="setting-default">Default: Alphanumeric + Symbols</p>
+                <ul>
+                  <li><strong>Numeric:</strong> 0-9</li>
+                  <li><strong>Alphabet:</strong> A-Z, a-z</li>
+                  <li><strong>Alphanumeric:</strong> Letters + Numbers</li>
+                  <li><strong>Alphanumeric + Symbols:</strong> Letters + Numbers + !@#$%^&*...</li>
+                  <li><strong>Full (with control characters):</strong> All above + newlines, tabs, etc.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="feature-detail">
+              <h4>🎨 Theme Toggle</h4>
+              <ul>
+                <li>Click the sun/moon icon in the header to switch themes</li>
+                <li>Dark mode is applied across all extension pages</li>
+                <li>Preference is saved automatically</li>
+              </ul>
+            </div>
+
+            <div class="feature-detail">
+              <h4>📝 Regex Pattern Quick Management</h4>
+              <ul>
+                <li><strong>View Patterns:</strong> See all your saved regex patterns</li>
+                <li><strong>Add Pattern:</strong> Click "+ Add Pattern" to create new patterns</li>
+                <li><strong>Edit Pattern:</strong> Click on pattern fields to edit inline</li>
+                <li><strong>Delete Pattern:</strong> Click the trash icon to remove patterns</li>
+                <li><strong>Save Changes:</strong> Click "Save" to persist your changes</li>
+                <li><strong>Open Full Settings:</strong> Click "Open Overall Settings" for advanced management</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="tips-box">
+            <h4>💡 Tips</h4>
+            <ul>
+              <li><strong>Quick Access:</strong> Pin the extension to your toolbar for easy access</li>
+              <li><strong>Auto-Save:</strong> Settings toggles save automatically when changed</li>
+              <li><strong>Pattern Validation:</strong> Patterns are validated when you save</li>
+              <li><strong>Keyboard Focus:</strong> Press Tab to navigate between fields quickly</li>
+            </ul>
+          </div>
+
+          <!-- Troubleshooting -->
+          <div class="troubleshoot-box">
+            <h4>🔧 Troubleshooting</h4>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Problem:</strong> Settings don't save
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Check browser console for errors (F12 → Console tab)</li>
+                  <li>Ensure you have enough storage space in Chrome</li>
+                  <li>Try reloading the extension (chrome://extensions/ → Reload)</li>
+                  <li>Check if Chrome sync is causing conflicts (try disabling sync temporarily)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Can't add new regex patterns
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Make sure both Name and Regex fields are filled</li>
+                  <li>Check that the pattern name is unique (no duplicates)</li>
+                  <li>Validate your regex pattern syntax</li>
+                  <li>Click "Save" button after adding patterns</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Extension popup doesn't open
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Check if extension is enabled (chrome://extensions/)</li>
+                  <li>Try right-clicking the icon → Manage extension → Reload</li>
+                  <li>Restart Chrome browser</li>
+                  <li>Reinstall the extension if issue persists</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Page Section -->
+      <section id="settings-page" class="manual-section">
+        <h2>⚙️ Settings Page</h2>
+        <div class="section-content">
+          <p class="section-intro">The Settings Page (Overall Settings) provides comprehensive configuration for regex patterns, length configurations, and import/export functionality.</p>
+
+          <!-- How to Access -->
+          <div class="subsection">
+            <h3>How to Access</h3>
+            <div class="access-methods">
+              <div class="method">
+                <strong>Method 1:</strong> Right-click extension icon → "Options"
+              </div>
+              <div class="method">
+                <strong>Method 2:</strong> Extension popup → "Open Overall Settings" button
+              </div>
+              <div class="method">
+                <strong>Method 3:</strong> chrome://extensions/ → Random String Generator → "Extension options"
+              </div>
+            </div>
+          </div>
+
+          <!-- Layout -->
+          <div class="subsection">
+            <h3>Page Layout (2x2 Grid)</h3>
+            <div class="layout-grid">
+              <div class="layout-card">
+                <h4>Top-Left: Interaction Settings</h4>
+                <ul>
+                  <li>Enable Live pop-up</li>
+                  <li>Locator Retriever toggle</li>
+                  <li>Show regex patterns toggle</li>
+                </ul>
+              </div>
+              <div class="layout-card">
+                <h4>Top-Right: Random String Settings</h4>
+                <ul>
+                  <li>Auto-fill input toggle</li>
+                  <li>Default character count</li>
+                  <li>Default string template</li>
+                </ul>
+              </div>
+              <div class="layout-card">
+                <h4>Bottom-Left: Regex Patterns</h4>
+                <ul>
+                  <li>Pattern data grid</li>
+                  <li>Add/Edit/Delete patterns</li>
+                  <li>Drag & drop reordering</li>
+                </ul>
+              </div>
+              <div class="layout-card">
+                <h4>Bottom-Right: Length Configuration</h4>
+                <ul>
+                  <li>Configuration data grid</li>
+                  <li>Locator-based length rules</li>
+                  <li>Add/Edit/Delete configs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features -->
+          <div class="subsection">
+            <h3>Features</h3>
+
+            <div class="feature-detail">
+              <h4>📝 Regex Pattern Management</h4>
+              
+              <div class="feature-item">
+                <strong>Add Pattern</strong>
+                <p>Click "+ Add Pattern" button to create a new regex pattern.</p>
+                <ul>
+                  <li><strong>Name:</strong> Friendly name for the pattern (must be unique)</li>
+                  <li><strong>Regex:</strong> Regular expression pattern</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Edit Pattern</strong>
+                <p>Click on any field to edit inline. Changes are tracked automatically.</p>
+              </div>
+
+              <div class="feature-item">
+                <strong>Delete Pattern</strong>
+                <p>Click the trash icon on the right side of any row to delete it.</p>
+              </div>
+
+              <div class="feature-item">
+                <strong>Drag & Drop Reordering</strong>
+                <p>Click and drag the grip handle (⋮⋮) on the left to reorder patterns. The order determines how patterns appear in the website popup.</p>
+              </div>
+
+              <div class="feature-item">
+                <strong>Example Patterns</strong>
+                <ul>
+                  <li><strong>Email:</strong> ^[a-zA-Z0-9_%+-][a-zA-Z0-9._%+-]{6}@[a-zA-Z0-9.-]{4}\\.[a-zA-Z]{3}$</li>
+                  <li><strong>Phone:</strong> [2-9]\\d{2}-[2-9]\\d{2}-\\d{4}</li>
+                  <li><strong>UUID:</strong> [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}</li>
+                  <li><strong>Date:</strong> (19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="feature-detail">
+              <h4>📏 Length Configuration Management</h4>
+              
+              <div class="feature-item">
+                <strong>What is Length Configuration?</strong>
+                <p>Length Configuration (MLC - Managed Length Configuration) allows you to define specific string lengths for particular input fields based on their locators.</p>
+              </div>
+
+              <div class="feature-item">
+                <strong>Add Configuration</strong>
+                <p>Click "+ Add Configuration" button to create a new length rule.</p>
+                <ul>
+                  <li><strong>Name:</strong> Descriptive name (e.g., "Username field")</li>
+                  <li><strong>Description:</strong> Additional details (e.g., "Login username input")</li>
+                  <li><strong>Locator:</strong> CSS selector or data-testid value</li>
+                  <li><strong>Length:</strong> Maximum string length (1-99,999)</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Locator Formats</strong>
+                <ul>
+                  <li><strong>Data Test ID:</strong> username or [data-testid="username"]</li>
+                  <li><strong>Data Test ID Alt:</strong> [data-test-id="username"]</li>
+                  <li><strong>CSS Selector:</strong> #email-input or .form-field or input[name="phone"]</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Priority System</strong>
+                <p>When determining string length, the extension follows this priority:</p>
+                <ol>
+                  <li>Length Configuration (if locator matches)</li>
+                  <li>Input's maxlength attribute</li>
+                  <li>Default character count setting</li>
+                  <li>Fallback to 50 characters</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="feature-detail">
+              <h4>📥 Import/Export Settings</h4>
+              
+              <div class="feature-item">
+                <strong>Export Options</strong>
+                <ul>
+                  <li><strong>Whole Settings:</strong> Exports all settings, patterns, and configurations</li>
+                  <li><strong>Regex Patterns Only:</strong> Exports only regex patterns</li>
+                  <li><strong>Length Configurations Only:</strong> Exports only length configs</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Export Targets</strong>
+                <ul>
+                  <li><strong>Download File:</strong> Saves as JSON file with timestamp</li>
+                  <li><strong>Copy to Clipboard:</strong> Copies JSON to clipboard for sharing</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Import Modes</strong>
+                <ul>
+                  <li><strong>Overwrite Duplicates:</strong> Merges and updates existing items</li>
+                  <li><strong>Import New Only:</strong> Skips items that already exist</li>
+                </ul>
+              </div>
+
+              <div class="feature-item">
+                <strong>Duplicate Detection</strong>
+                <ul>
+                  <li><strong>Regex Patterns:</strong> Detected by pattern name</li>
+                  <li><strong>Length Configs:</strong> Detected by locator</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="feature-detail">
+              <h4>💾 Save & Cancel</h4>
+              <ul>
+                <li><strong>Unsaved Changes:</strong> Yellow indicator appears when you have unsaved changes</li>
+                <li><strong>Save Button:</strong> Saves all changes to patterns and configurations</li>
+                <li><strong>Cancel Button:</strong> Discards all unsaved changes and reloads from storage</li>
+                <li><strong>Auto-Save:</strong> Settings toggles save immediately when changed</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="tips-box">
+            <h4>💡 Tips</h4>
+            <ul>
+              <li><strong>Use Descriptive Names:</strong> Name patterns and configs clearly for easy identification</li>
+              <li><strong>Test Regex Patterns:</strong> Use online regex testers before adding complex patterns</li>
+              <li><strong>Export Regularly:</strong> Backup your settings periodically</li>
+              <li><strong>Share Configs:</strong> Export and share configurations with your team</li>
+              <li><strong>Drag to Reorder:</strong> Organize patterns in your preferred order for quick access</li>
+              <li><strong>Record Count:</strong> Bottom of each grid shows total number of records</li>
+              <li><strong>Keyboard Navigation:</strong> Use Tab to move between fields efficiently</li>
+            </ul>
+          </div>
+
+          <!-- Troubleshooting -->
+          <div class="troubleshoot-box">
+            <h4>🔧 Troubleshooting</h4>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Problem:</strong> Can't save patterns or configurations
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Fill all required fields (Name and Regex for patterns, all fields for configs)</li>
+                  <li>Ensure pattern names are unique (no duplicates allowed)</li>
+                  <li>Ensure locators are unique in length configurations</li>
+                  <li>Validate regex syntax (use online regex tester)</li>
+                  <li>Check browser console for specific error messages</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Length configuration not working
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Verify locator is correct (inspect the element on the webpage)</li>
+                  <li>Use data-testid value without [brackets] or with full [data-testid="value"]</li>
+                  <li>For CSS selectors, ensure they uniquely identify the element</li>
+                  <li>Refresh the webpage after saving configurations</li>
+                  <li>Check the website popup to confirm length is applied</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Import doesn't work
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Ensure JSON file is valid (use online JSON validator)</li>
+                  <li>Check file was exported from this extension</li>
+                  <li>Verify import mode selection (Overwrite vs. New Only)</li>
+                  <li>Check for duplicate names/locators if using "New Only" mode</li>
+                  <li>Try importing smaller batches if file is very large</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Drag & drop not working
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Click and hold the grip handle (⋮⋮) on the left side</li>
+                  <li>Drag slowly and wait for visual feedback</li>
+                  <li>Make sure you're dragging within the same grid</li>
+                  <li>Click "Save" after reordering to persist changes</li>
+                  <li>Refresh page if drag cursor doesn't appear</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Problem:</strong> Changes lost after closing page
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Always click "Save" button before closing the page</li>
+                  <li>Look for yellow "unsaved changes" indicator</li>
+                  <li>Browser may prompt you to confirm leaving with unsaved changes</li>
+                  <li>Check if Chrome sync is interfering with storage</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Troubleshooting Section -->
+      <section id="troubleshooting" class="manual-section">
+        <h2>🔧 General Troubleshooting</h2>
+        <div class="section-content">
+          <p class="section-intro">Common issues and their solutions across all extension features.</p>
+
+          <div class="subsection">
+            <h3>Installation & Setup Issues</h3>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Extension doesn't appear in toolbar</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Click the puzzle icon in Chrome toolbar → Pin Random String Generator</li>
+                  <li>Go to chrome://extensions/ and verify extension is enabled</li>
+                  <li>Reload the extension if it shows errors</li>
+                  <li>Restart Chrome browser</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Extension doesn't work on specific websites</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Chrome blocks extensions on chrome://, chrome://extensions/, and Google Web Store pages</li>
+                  <li>Some corporate sites may block extensions via Content Security Policy</li>
+                  <li>Check site permissions in chrome://extensions/ → Extension details</li>
+                  <li>Try in incognito mode (enable "Allow in incognito" if needed)</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+
+          <div class="subsection">
+            <h3>Performance Issues</h3>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Extension is slow or laggy</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Reduce number of regex patterns (remove unused ones)</li>
+                  <li>Simplify complex regex patterns</li>
+                  <li>Clear browser cache and cookies</li>
+                  <li>Disable other conflicting extensions temporarily</li>
+                  <li>Check Chrome task manager (Shift+Esc) for high memory usage</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Popup appears with delay</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>This is normal for first click after page load (initialization)</li>
+                  <li>Subsequent clicks should be instant</li>
+                  <li>Disable auto-fill if you don't need it (reduces processing)</li>
+                  <li>Reduce number of visible regex patterns</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+
+          <div class="subsection">
+            <h3>Data & Settings Issues</h3>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Settings reset after browser restart</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Check if Chrome is set to "Clear cookies and site data when you quit Chrome"</li>
+                  <li>Disable "Clear on exit" for Extension storage</li>
+                  <li>Export settings as backup before closing browser</li>
+                  <li>Check if Chrome sync is causing conflicts</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Import/Export fails</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Ensure JSON file is properly formatted</li>
+                  <li>Check file size isn't too large (&gt;5MB)</li>
+                  <li>Verify you have enough storage quota in Chrome</li>
+                  <li>Try exporting to clipboard instead of file</li>
+                  <li>Use "Save As" in smaller batches</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+
+          <div class="subsection">
+            <h3>Regex Pattern Issues</h3>
+
+            <div class="problems-grid">
+            <div class="problem">
+              <strong>Regex pattern generates invalid data</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Test regex pattern on https://regex101.com/</li>
+                  <li>Remember to escape backslashes in the extension (use \\d instead of \d)</li>
+                  <li>Some complex patterns may need simplification</li>
+                  <li>Check if pattern has proper anchors (^ and $)</li>
+                  <li>RandExp library has limitations with some advanced regex features</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="problem">
+              <strong>Pattern generates very long strings</strong>
+              <div class="solution">
+                <strong>Solutions:</strong>
+                <ul>
+                  <li>Use specific quantifiers instead of + or * (e.g., {6} instead of +)</li>
+                  <li>Avoid nested quantifiers like (a+)+</li>
+                  <li>The max generation length is capped at 20 characters per component</li>
+                  <li>Simplify pattern to be more specific</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+          </div>
+
+          <div class="subsection">
+            <h3>Getting Help</h3>
+            <div class="info-box">
+              <p><strong>If you've tried these solutions and still have issues:</strong></p>
+              <ol>
+                <li>Check browser console (F12 → Console) for error messages</li>
+                <li>Try disabling other extensions to check for conflicts</li>
+                <li>Reinstall the extension (export settings first!)</li>
+                <li>Check if your Chrome version is up to date</li>
+                <li>Contact the developer with detailed error information</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3>Best Practices</h3>
+            <div class="tips-box">
+              <h4>✅ Recommended Practices</h4>
+              <ul>
+                <li><strong>Regular Backups:</strong> Export your settings monthly</li>
+                <li><strong>Test Patterns:</strong> Validate new regex patterns before saving</li>
+                <li><strong>Organize Configs:</strong> Use clear names and descriptions</li>
+                <li><strong>Clean Up:</strong> Remove unused patterns and configs periodically</li>
+                <li><strong>Stay Updated:</strong> Check for extension updates regularly</li>
+                <li><strong>Monitor Performance:</strong> Keep pattern count reasonable (&lt;50)</li>
+                <li><strong>Document Custom Patterns:</strong> Add notes in pattern descriptions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="manual-footer">
+      <div class="footer-content">
+        <p>Random String Generator<span data-manifest-version></span></p>
+        <p>Author: <strong>The Long Ride</strong></p>
+        <p class="footer-links">
+          <a href="#overview">Back to Top</a> |
+          <a href="../html/settings.html" target="_blank">Open Settings</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/utils/constants.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/user-manual.js"></script>
+  <script src="../js/version-inject.js"></script>
+</body>
+</html>

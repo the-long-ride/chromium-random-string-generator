@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Shortest email",
+    "regex": "^[a-zA-Z0-9_%+-]@[a-zA-Z0-9.-]\\.[a-zA-Z]{2}$"
+  },
+  {
+    "name": "Standard email",
+    "regex": "^[a-zA-Z0-9_%+-][a-zA-Z0-9._%+-]{6}@[a-zA-Z0-9.-]{4}\\.[a-zA-Z]{3}$"
+  },
+  {
+    "name": "Longest email",
+    "regex": "^[a-zA-Z0-9_%+-][a-zA-Z0-9._%+-]{245}@[a-zA-Z0-9.-]{5}\\.[a-zA-Z]{3}$"
+  },
+  {
+    "name": "Standard US Phone No.",
+    "regex": "[2-9]\\d{2}-[2-9]\\d{2}-\\d{4}"
+  },
+  {
+    "name": "US Phone [#*10 x####]",
+    "regex": "[2-9]\\d{2}-[2-9]\\d{2}-\\d{4} x\\d{4}"
+  },
+  {
+    "name": "ZIP Code",
+    "regex": "\\d{5}"
+  },
+  {
+    "name": "CD Price < $99k",
+    "regex": "[1-9]\\d{,4}\\.\\d{2}"
+  }
+]

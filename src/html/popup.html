@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random String Generator Settings</title>
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <button id="openConfigBtn" class="btn-overall-setting" title="Open overall settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
+            <path
+              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+        </button>
+        <div>
+          <h1>Random String Generator</h1>
+          <p class="subtitle">Quick adjustment for your extension - Version <span data-manifest-version></span> by The Long Ride
+        </div>
+        <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">
+          <img src="../../assets/svgs/moon-icon.svg" alt="Dark mode" class="theme-icon moon-icon">
+          <img src="../../assets/svgs/sun-icon.svg" alt="Light mode" class="theme-icon sun-icon">
+        </button>
+      </div>
+
+    </header>
+
+    <div class="settings-section">
+      <div class="setting-item" id="livePopupSetting">
+        <div class="setting-info">
+          <label class="setting-label">Enable live pop-up</label>
+          <p class="setting-description">Show pop-up when clicking on any
+            <strong>Input</strong> or <strong>Textarea</strong>
+          </p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="enableLivePopup">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item" id="autoFillSetting">
+        <div class="setting-info">
+          <label class="setting-label">Auto-fill input with random string when click on to field</label>
+          </p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoFillRandomString">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item" id="locatorSetting">
+        <div class="setting-info">
+          <label class="setting-label">Show locator retriever in popup</label>
+          <p class="setting-description">Display element locators (test ID & selector) for easy copying</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="showLocatorRetriever">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item" id="regexSetting">
+        <div class="setting-info">
+          <label class="setting-label">Show regex patterns in popup</label>
+          <p class="setting-description">Display regex pattern buttons for generating strings from patterns</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="showRegexPatterns">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <label class="setting-label" for="defaultCharCount">Default length</label>
+          <p class="setting-description">How many chars will be generated (for random string only) </p>
+        </div>
+        <input type="number" id="defaultCharCount" class="number-input" min="1" max="99999" value="50">
+      </div>
+
+      <div class="setting-item" id="template-selection">
+        <div class="setting-info">
+          <label class="setting-label" for="defaultStringTemplate">Default character set to be used for
+            generation</label>
+        </div>
+        <div class="last-row">
+          <select id="defaultStringTemplate" class="select-input">
+            <option value="alphabet">Alphabet</option>
+            <option value="numeric">Numeric</option>
+            <option value="alphanumeric">Alphabet & Numeric</option>
+            <option value="alphanumeric-special">Alphabet, Numeric & Symbols</option>
+            <option value="alphanumeric-special-control">Alphabet, Numeric, Symbols & Control Characters</option>
+          </select>
+          <button id="copySettingsBtn" title="Copy current settings to clipboard">
+            <img src="../../assets/svgs/copy-icon.svg" alt="Light mode" class="theme-icon sun-icon">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span id="toastMessage"></span>
+    </div>
+
+    <footer>
+      <p>Right-click on any input field and select "Open Random String Generator"</p>
+    </footer>
+  </div>
+
+  <script src="../js/utils/toggle-helpers.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/popup.js"></script>
+  <script src="../js/version-inject.js"></script>
+</body>
+
+</html>
